@@ -11,8 +11,8 @@ export async function createPerson(formData: FormData) {
         return { error: "Please fill in all required fields."}
     }
     
-    const { data: { user } } = await supabase.auth.getUser();
-    const created_by = user?.id ?? null;
+    const { data: profiles } = await supabase.from('profiles').select('profile_id').limit(1).single();
+    const created_by = profiles?.profile_id ?? null;
     
 
     const {data, error} = await supabase
