@@ -1,13 +1,23 @@
 "use server";
 import supabase from "@/lib/supabase";
+import { revalidatePath } from "next/cache";
 
 export async function createPerson(formData: FormData) {
-    const full_name = formData.get("full_name") as string;
-    const mobile_number = formData.get("mobile_number") as string;
+    const full_name = String(formData.get("full_name") ?? "").trim();
+    const mobile_number = String(formData.get("mobile_number") ?? "").trim();
+    const current_status = "not yet regular";
+
+    if(!full_name || !mobile_number){
+        return { error: "Please fill in all required fields."}
+    }
+    
+    const { data: { user } } = await supabase.auth.getUser();
+    const created_by = user?.id ?? null;
+    
 
     const {data, error} = await supabase
         .from('people')
-        .insert({full_name, mobile_number})
+        .insert({full_name, mobile_number,current_status,created_by})
         .select();
 
     if (error) {
@@ -16,5 +26,16 @@ export async function createPerson(formData: FormData) {
         };
     }   
 
+    revalidatePath("/");
+
     return { data };
 }
+
+
+
+/**
+ * TODO NExt:
+ * 
+ * 2. Test if would add row
+ * 3. Build the whole form
+ */

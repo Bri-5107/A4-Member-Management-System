@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createPerson } from "@/app/actions";
+import AddGuestModal from "./AddGuestModal";
 
 export default function TestPage() {
   const [output, setOutput] = useState<string>("Click the button to test...");
@@ -22,9 +23,7 @@ export default function TestPage() {
 
   return (
     <div className="p-4 space-y-4">
-      <button onClick={handleTest} className="p-2 bg-blue-500 text-white rounded">
-        Test Insert Person
-      </button>
+      <AddGuestModal/>
       <pre className="p-4 bg-gray-900 text-green-400 rounded text-sm">
         {output}
       </pre>
