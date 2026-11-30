@@ -11,7 +11,11 @@ export async function createPerson(formData: FormData) {
         return { error: "Please fill in all required fields."}
     }
     
-    const { data: profiles } = await supabase.from('profiles').select('profile_id').limit(1).single();
+    const { data: profiles } = await supabase
+        .from('profiles')
+        .select('profile_id')
+        .limit(1)
+        .single();
     const created_by = profiles?.profile_id ?? null;
     
 
@@ -35,7 +39,5 @@ export async function createPerson(formData: FormData) {
 
 /**
  * TODO NExt:
- * 
- * 2. Test if would add row
  * 3. Build the whole form
  */
