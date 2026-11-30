@@ -23,7 +23,9 @@ export default function TestPage() {
 
   return (
     <div className="p-4 space-y-4">
-      <AddGuestModal/>
+      <div className="flex justify-end">
+        <AddGuestModal/>
+      </div>
       <pre className="p-4 bg-gray-900 text-green-400 rounded text-sm">
         {output}
       </pre>

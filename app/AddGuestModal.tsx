@@ -15,7 +15,7 @@ export default function AddGuestModal() {
     }
 
     if(!open) {
-        return <button onClick = {() => setOpen(true)}> Add Guest </button>;
+        return <button onClick = {() => setOpen(true)} className="border p-2 rounded-lg"> Add Guest </button>;
     } 
 
     return(
