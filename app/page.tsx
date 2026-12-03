@@ -7,12 +7,12 @@ import AddGuestModal from "./AddGuestModal";
 export default function TestPage() {
   const [output, setOutput] = useState<string>("Click the button to test...");
 
-  async function handleTest() {
+  async function handleTest(){ 
     setOutput("Loading...");
     try {
       const formData = new FormData();
-      formData.append("full name", "Juan Dela Cruz");
-      formData.append("mobile number", "09171234567");
+      formData.append("full_name", "Juan Dela Cruz");
+      formData.append("mobile_number", "09171234567");
 
       const result = await createPerson(formData);
       setOutput(JSON.stringify(result, null, 2));
