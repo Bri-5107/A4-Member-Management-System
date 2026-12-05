@@ -20,9 +20,33 @@ export default function AddGuestModal() {
 
     return(
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-            <form action={handleSubmit} className="bg-black p-6 rounded-lg space-y-3">
-                <input name="full_name" placeholder="Juan Dela Cruz" className="border p-2 w-full" required/>
-                <input name="mobile_number" placeholder="0917 xxx xxx" className="border p-2 w-full" required/>
+            <form 
+                action={handleSubmit} 
+                className="w-full max-w-lg rounded-2xl bg-white shadow-xl"
+            >
+                
+                {/* Header */}
+                <div className="border-b px-6 py-5">
+                    <p className="text-sm text-slate-500"> Sunday Service · Step 1 of 2 </p>
+                    <h2 className="mt-1 text-3xl font-serif text-slate-900"> Add Guest </h2>
+                </div>
+
+                {/* Fields */}
+                <div className="px-6 py-5">
+                    <div>
+                        <label className=" text-slate-600 block text-sm font-medium py-1">
+                            Full Name <span className="text-red-500"> * </span>
+                        </label>
+                        <input 
+                            name="full_name" 
+                            placeholder="Juan Dela Cruz" 
+                            className="border p-2 w-full rounded-xl text-gray-500" required
+                        />
+                    </div>
+                    
+                    <input name="mobile_number" placeholder="0917 123 4567" className="border p-2 w-full rounded-xl text-gray-500" required/>
+                </div>
+                
                 <button type="submit">Submit</button>
                 <button type="button" onClick={() => setOpen(false)}>Cancel</button>
             </form>
