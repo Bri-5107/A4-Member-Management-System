@@ -5,6 +5,7 @@ import { createPerson } from "./actions";
 
 export default function AddGuestModal() {
     const[open, setOpen] = useState(false);
+    const[isUnder18, setIsUnder18] = useState(false);
 
     async function handleSubmit(formData: FormData){
         const result = await createPerson(formData)
@@ -14,9 +15,13 @@ export default function AddGuestModal() {
             console.log(result.error); // TODO: or save into an error state to show in screen. But leave this for now
     }
 
+    //open/close modal
     if(!open) {
         return <button onClick = {() => setOpen(true)} className="border p-2 rounded-lg"> Add Guest </button>;
     } 
+
+    //under 18 checkbox
+    
 
     return(
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
@@ -33,6 +38,8 @@ export default function AddGuestModal() {
 
                 {/* Fields */}
                 <div className="px-6 py-5">
+
+                    {/* full name */}
                     <div>
                         <label className=" text-slate-600 block text-sm font-medium py-1">
                             Full Name <span className="text-red-500"> * </span>
@@ -44,6 +51,15 @@ export default function AddGuestModal() {
                         />
                     </div>
                     
+                    {/* under 18 */}
+                    <div className="flex items-center gap-2 cursor-pointer py-4 text-gray-500">
+                        <label>
+                            <input 
+                                type="checkbox" 
+                            />  Guest is under 18
+                        </label>
+                    </div>
+
                     <input name="mobile_number" placeholder="0917 123 4567" className="border p-2 w-full rounded-xl text-gray-500" required/>
                 </div>
                 
