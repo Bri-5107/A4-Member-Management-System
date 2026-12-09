@@ -19,8 +19,6 @@ export default function AddGuestModal() {
     if(!open) {
         return <button onClick = {() => setOpen(true)} className="border p-2 rounded-lg"> Add Guest </button>;
     } 
-
-    //under 18 checkbox
     
 
     return(
@@ -52,14 +50,20 @@ export default function AddGuestModal() {
                     </div>
                     
                     {/* under 18 */}
-                    <div className="flex items-center gap-2 cursor-pointer py-4 text-gray-500">
-                        <label>
-                            <input 
-                                type="checkbox" 
-                            />  Guest is under 18
-                        </label>
-                    </div>
+                    <div>
+                        <div className="flex items-center gap-2 cursor-pointer py-4 text-gray-500">
+                            <label>
+                                <input 
+                                    type="checkbox" 
+                                    checked={isUnder18}
+                                    onChange={(e) => setIsUnder18(e.target.checked)}
+                                />  Guest is under 18
+                            </label>
+                        </div>
 
+                        {isUnder18 && <div>hello world</div>}
+                    </div>
+                    
                     <input name="mobile_number" placeholder="0917 123 4567" className="border p-2 w-full rounded-xl text-gray-500" required/>
                 </div>
                 
