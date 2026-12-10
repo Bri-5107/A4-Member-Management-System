@@ -39,7 +39,7 @@ export default function AddGuestModal() {
 
                     {/* full name */}
                     <div>
-                        <label className=" text-slate-600 block text-sm font-medium py-1">
+                        <label className="text-slate-600 block text-sm font-medium py-1">
                             Full Name <span className="text-red-500"> * </span>
                         </label>
                         <input 
@@ -61,10 +61,24 @@ export default function AddGuestModal() {
                             </label>
                         </div>
 
-                        {isUnder18 && <div>hello world</div>}
+                        {/* Guardian Section */}
+                        
+                        {isUnder18 && 
+                            <div className="w-full max-w-2xl mx-auto py-6 bg-slate-50 border border-gray-200 rounded-md flex">
+                                <label className="text-sm text-slate-600">
+                                    PARENT OR GUARDIAN
+                                </label>
+                                <label className="text-slate-600 text-xs font-medium py-1">
+                                    Parent/Guardian Name
+                                </label>
+                                <input 
+                                    name=""
+                                />
+                            </div>
+                        }
                     </div>
                     
-                    <input name="mobile_number" placeholder="0917 123 4567" className="border p-2 w-full rounded-xl text-gray-500" required/>
+                    <input name="mobile_number" placeholder="0917 123 4567" className="border py-4 w-full rounded-xl text-gray-500" required/>
                 </div>
                 
                 <button type="submit">Submit</button>
