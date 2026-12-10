@@ -64,16 +64,40 @@ export default function AddGuestModal() {
                         {/* Guardian Section */}
                         
                         {isUnder18 && 
-                            <div className="w-full max-w-2xl mx-auto py-6 bg-slate-50 border border-gray-200 rounded-md flex">
-                                <label className="text-sm text-slate-600">
+                            <div className="w-full max-w-2xl mx-auto p-3 bg-slate-50 border border-gray-200 rounded-md">
+                                <h3 className="text-xs pb-5 font-semibold tracking-wide text-slate-600">
                                     PARENT OR GUARDIAN
-                                </label>
-                                <label className="text-slate-600 text-xs font-medium py-1">
-                                    Parent/Guardian Name
-                                </label>
-                                <input 
-                                    name=""
-                                />
+                                </h3>
+                                
+                                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                                    {/* Parent/Guardian Name */}
+                                    <div className="flex flex-col gap-1.5">
+                                        <label className="text-xs font-medium text-slate-600">
+                                        Parent/Guardian Name <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                        type="text"
+                                        name="guardian_name"
+                                        placeholder="Rosa Dela Cruz"
+                                        required
+                                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#24476E] focus:outline-none"
+                                        />
+                                    </div>
+
+                                    {/* Mobile or Viber */}
+                                    <div className="flex flex-col gap-1.5">
+                                        <label className="text-xs font-medium text-slate-600">
+                                        Mobile or Viber <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                        type="tel"
+                                        name="guardian_mobile"
+                                        placeholder="0918 555 0142"
+                                        required
+                                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#24476E] focus:outline-none"
+                                        />
+                                    </div>
+                                </div>
                             </div>
                         }
                     </div>
