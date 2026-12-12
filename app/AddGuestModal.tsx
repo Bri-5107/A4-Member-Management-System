@@ -97,6 +97,23 @@ export default function AddGuestModal() {
                                         className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#24476E] focus:outline-none"
                                         />
                                     </div>
+
+                                    {/* Referral */}
+                                    <div className="flex flex-col md:col-span-2 text-xs font-medium text-slate-600 gap-1.5">
+                                        <label className="w-full ">
+                                          How did you hear about us/Who invited you? <span className="text-red-500">*</span> 
+                                        </label>
+
+                                        <input 
+                                            type="text"
+                                            name=""
+                                            placeholder="Invited by a Juan Dela Cruz"
+                                            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#24476E] focus:outline-none"
+
+                                        />
+                                    </div>
+
+                
                                 </div>
                             </div>
                         }
